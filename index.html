@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabañas Refugio del Villarrica · Pucón, Chile</title>
+  <meta name="description" content="Cabañas equipadas en Pucón con tinaja caliente, vista al volcán y entorno nativo. Reserva directo sin comisiones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #1B3B2B;
+      --forest-dark: #11261B;
+      --wood: #9C6644;
+      --wood-light: #DDA15E;
+      --sand: #FAF8F5;
+      --cream: #F1ECE4;
+      --text: #2B2D2F;
+      --muted: #646A6E;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+      --radius: 16px;
+      --shadow: 0 18px 45px -15px rgba(27, 59, 43, 0.16);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background-color: var(--sand);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest-dark);
+      line-height: 1.2;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Barra superior demo */
+    .demo-banner {
+      background: var(--forest-dark);
+      color: #E2ECE6;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      letter-spacing: 0.03em;
+    }
+    .demo-banner strong { color: var(--wood-light); }
+
+    /* Navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 59, 43, 0.08);
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--forest-dark);
+    }
+    .brand span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--forest);
+      color: var(--white);
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--wood); }
+    .btn-nav {
+      background: var(--forest);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn-nav:hover { background: var(--wood); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(17, 38, 27, 0.52) 0%, rgba(17, 38, 27, 0.72) 100%),
+                  url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      padding: 80px 0;
+    }
+    .hero-content { max-width: 680px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2.4rem, 5vw, 3.9rem);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: transform 0.25s;
+    }
+    .btn-wa:hover { transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 28px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.25s;
+    }
+    .btn-outline:hover { background: var(--white); color: var(--forest-dark); }
+
+    /* Franja de confianza */
+    .highlights {
+      background: var(--white);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 28px 0;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .hl-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--forest-dark);
+    }
+    .hl-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Secciones generales */
+    section { padding: 85px 0; }
+    .sec-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 50px;
+    }
+    .sec-eyebrow {
+      color: var(--wood);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    .sec-head p { color: var(--muted); }
+
+    /* Tarjetas de Cabañas */
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .cabin-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s;
+    }
+    .cabin-card:hover { transform: translateY(-6px); }
+    .cabin-img {
+      position: relative;
+      height: 230px;
+    }
+    .cabin-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cabin-cap {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(17, 38, 27, 0.85);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .cabin-body {
+      padding: 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .cabin-body h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+    .cabin-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .cabin-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .cabin-features span {
+      background: var(--cream);
+      color: var(--forest-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .cabin-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--cream);
+    }
+    .price small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .price strong {
+      font-size: 1.25rem;
+      color: var(--forest-dark);
+    }
+    .btn-card {
+      background: var(--forest);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+    .btn-card:hover { background: var(--whatsapp); }
+
+    /* Servicios */
+    .services-sec { background: var(--cream); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .srv-box {
+      background: var(--white);
+      padding: 28px;
+      border-radius: var(--radius);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .srv-icon {
+      font-size: 1.7rem;
+      background: var(--sand);
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .srv-box h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .srv-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Galería */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 210px;
+      gap: 14px;
+    }
+    .gal-item {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-wide { grid-column: span 2; }
+    .gal-tall { grid-row: span 2; }
+
+    /* Ubicación y Consulta WhatsApp */
+    .contact-sec { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+    .map-card {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .map-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .map-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+    .map-frame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .wa-form-card {
+      background: var(--forest-dark);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    .wa-form-card h3 {
+      color: var(--white);
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+    .wa-form-card > p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #D6E4DC;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    select option { color: var(--text); }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--whatsapp);
+    }
+    .btn-submit-wa {
+      width: 100%;
+      background: var(--whatsapp);
+      color: var(--white);
+      border: 0;
+      padding: 16px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.25s;
+    }
+    .btn-submit-wa:hover { filter: brightness(1.06); }
+
+    /* Footer */
+    footer {
+      background: var(--forest-dark);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    footer a {
+      color: var(--wood-light);
+      font-weight: 600;
+    }
+
+    /* Botón flotante WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      background: var(--whatsapp);
+      color: var(--white);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+      transition: transform 0.25s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+      .cabins-grid, .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+      .wa-form-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cinta superior de muestra para tus clientes de Ruaj Digital -->
+  <div class="demo-banner">
+    Vista previa diseñada por <strong>Ruaj Digital</strong> · Así lucirá tu alojamiento recibiendo consultas directas por WhatsApp
+  </div>
+
+  <!-- Navegación -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span>🌲</span>
+        Refugio del Villarrica
+      </a>
+      <ul class="nav-links">
+        <li><a href="#cabanas">Cabañas</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+      <a href="#cotizar" class="btn-nav">Consultar disponibilidad</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge">Pucón · Región de La Araucanía</span>
+        <h1>Descansa frente al bosque nativo y el Volcán Villarrica</h1>
+        <p>Cabañas completamente equipadas a 7 minutos del centro de Pucón. Tinajas calientes privadas, quincho techado y atención directa de sus dueños, sin comisiones de plataformas.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/56930539888?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20Caba%C3%B1as%20Refugio%20del%20Villarrica" target="_blank" class="btn-wa">
+            Consultar por WhatsApp
+          </a>
+          <a href="#cabanas" class="btn-outline">Ver cabañas y tarifas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destacados -->
+  <div class="highlights">
+    <div class="container highlights-grid">
+      <div class="hl-item">
+        <strong>A 7 min de Pucón</strong>
+        <span>Camino al Volcán Km 4,5</span>
+      </div>
+      <div class="hl-item">
+        <strong>Tinaja Caliente</strong>
+        <span>Uso privado con leña incluida</span>
+      </div>
+      <div class="hl-item">
+        <strong>Reserva Directa</strong>
+        <span>Trato directo sin recargos extra</span>
+      </div>
+      <div class="hl-item">
+        <strong>Estacionamiento</strong>
+        <span>Recinto cerrado y seguro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabañas -->
+  <section id="cabanas">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Nuestros Alojamientos</span>
+        <h2>Elige tu cabaña ideal</h2>
+        <p>Construidas en maderas nativas, calefacción a combustión lenta y terrazas con vista al entorno natural.</p>
+      </div>
+
+      <div class="cabins-grid">
+        <!-- Cabaña 1 -->
+        <article class="cabin-card">
+          <div class="cabin-img">
+            <span class="cabin-cap">2 a 3 Personas</span>
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80" alt="Cabaña Pareja Bosque">
+          </div>
+          <div class="cabin-body">
+            <h3>Cabaña Arrayán (Parejas)</h3>
+            <p>Ideal para escapadas románticas. Dormitorio matrimonial en suite, terraza privada entre árboles nativos y cocina americana equipada.</p>
+            <div class="cabin-features">
+              <span>1 Dormitorio</span>
+              <span>Bosca a leña</span>
+              <span>WiFi Fibra</span>
+              <span>Terraza</span>
+            </div>
+            <div class="cabin-footer">
+              <div class="price">
+                <small>Temporada Alta desde</small>
+                <strong>$65.000 / noche</strong>
+              </div>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Array%C3%A1n%20(2-3%20personas)" target="_blank" class="btn-card">Consultar</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cabaña 2 -->
+        <article class="cabin-card">
+          <div class="cabin-img">
+            <span class="cabin-cap">4 a 5 Personas</span>
+            <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=900&q=80" alt="Cabaña Familiar Coihue">
+          </div>
+          <div class="cabin-body">
+            <h3>Cabaña Coihue (Familiar)</h3>
+            <p>Amplia cabaña de dos niveles con vista despejada al volcán, living comedor luminoso, cocina completa y parrilla individual.</p>
+            <div class="cabin-features">
+              <span>2 Dormitorios</span>
+              <span>2 Baños</span>
+              <span>Parrilla privada</span>
+              <span>TV Cable</span>
+            </div>
+            <div class="cabin-footer">
+              <div class="price">
+                <small>Temporada Alta desde</small>
+                <strong>$90.000 / noche</strong>
+              </div>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Coihue%20(4-5%20personas)" target="_blank" class="btn-card">Consultar</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cabaña 3 -->
+        <article class="cabin-card">
+          <div class="cabin-img">
+            <span class="cabin-cap">Hasta 8 Personas</span>
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80" alt="Cabaña Grande Araucaria">
+          </div>
+          <div class="cabin-body">
+            <h3>Cabaña Araucaria + Tinaja</h3>
+            <p>Pensada para familias grandes o grupos de amigos. Incluye acceso exclusivo a tinaja caliente privada en la terraza y amplio jardín.</p>
+            <div class="cabin-features">
+              <span>3 Dormitorios</span>
+              <span>Tinaja incluida</span>
+              <span>Quincho</span>
+              <span>2 Estacionamientos</span>
+            </div>
+            <div class="cabin-footer">
+              <div class="price">
+                <small>Temporada Alta desde</small>
+                <strong>$135.000 / noche</strong>
+              </div>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Araucaria%20+%20Tinaja%20(hasta%208%20personas)" target="_blank" class="btn-card">Consultar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="services-sec">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Comodidades</span>
+        <h2>Todo listo para tu estadía</h2>
+        <p>Nos preocupamos de cada detalle para que solo vengas a disfrutar del sur de Chile.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="srv-box">
+          <div class="srv-icon">♨️</div>
+          <div>
+            <h3>Tinajas de Ciprés</h3>
+            <p>Agua caliente a 39°C lista para usar bajo las estrellas con vista al bosque.</p>
+          </div>
+        </div>
+        <div class="srv-box">
+          <div class="srv-icon">🔥</div>
+          <div>
+            <h3>Calefacción y Leña</h3>
+            <p>Estufas a combustión lenta en todas las cabañas con carga de leña seca incluida.</p>
+          </div>
+        </div>
+        <div class="srv-box">
+          <div class="srv-icon">📶</div>
+          <div>
+            <h3>WiFi Alta Velocidad</h3>
+            <p>Conexión estable en todo el recinto, ideal si necesitas teletrabajar unos días.</p>
+          </div>
+        </div>
+        <div class="srv-box">
+          <div class="srv-icon">🥩</div>
+          <div>
+            <h3>Quincho y Parrillas</h3>
+            <p>Cada cabaña cuenta con su propia parrilla y área exterior techada.</p>
+          </div>
+        </div>
+        <div class="srv-box">
+          <div class="srv-icon">🛏️</div>
+          <div>
+            <h3>Ropa de Cama y Toallas</h3>
+            <p>Entregamos sábanas de algodón, plumones térmicos y juego completo de toallas.</p>
+          </div>
+        </div>
+        <div class="srv-box">
+          <div class="srv-icon">🚗</div>
+          <div>
+            <h3>Acceso Pavimentado</h3>
+            <p>Llegada cómoda para todo tipo de vehículos a minutos de termas, lagos y centro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Galería</span>
+        <h2>Conoce nuestros espacios</h2>
+        <p>Un adelanto de la tranquilidad y comodidad que te espera en Pucón.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gal-item gal-wide gal-tall">
+          <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80" alt="Vista exterior cabaña">
+        </div>
+        <div class="gal-item">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80" alt="Interior acogedor">
+        </div>
+        <div class="gal-item">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=80" alt="Dormitorio principal">
+        </div>
+        <div class="gal-item gal-wide">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80" alt="Living y descanso">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación y Formulario directo a WhatsApp -->
+  <section id="ubicacion" class="contact-sec">
+    <div class="container">
+      <div class="contact-grid" id="cotizar">
+        <div class="map-card">
+          <div>
+            <span class="sec-eyebrow">Ubicación Privilegiada</span>
+            <h3>Cómo llegar</h3>
+            <p><strong>Camino al Volcán Km 4,5, Sector Quelhue, Pucón.</strong><br>A 7 minutos de Playa Grande, supermercados y restaurantes, y a 15 minutos del Parque Nacional Villarrica.</p>
+          </div>
+          <iframe class="map-frame" loading="lazy" allowfullscreen
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-71.9950%2C-39.2950%2C-71.9450%2C-39.2650&layer=mapnik&marker=-39.2800%2C-71.9700">
+          </iframe>
+        </div>
+
+        <div class="wa-form-card">
+          <h3>Consulta fechas por WhatsApp</h3>
+          <p>Completa tus datos y te responderemos al instante con disponibilidad y valor total de tu estadía.</p>
+          <form id="waForm">
+            <div class="form-group">
+              <label for="nombre">Tu Nombre</label>
+              <input type="text" id="nombre" placeholder="Ej: Camila González" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ingreso">Fecha de ingreso</label>
+                <input type="date" id="ingreso" required>
+              </div>
+              <div class="form-group">
+                <label for="salida">Fecha de salida</label>
+                <input type="date" id="salida" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="personas">Cantidad de personas</label>
+                <select id="personas">
+                  <option value="2 personas">2 personas</option>
+                  <option value="3 a 4 personas">3 a 4 personas</option>
+                  <option value="5 a 6 personas">5 a 6 personas</option>
+                  <option value="7 a 8 personas">7 a 8 personas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cabana">Cabaña de interés</label>
+                <select id="cabana">
+                  <option value="Cabaña Arrayán (Parejas)">Cabaña Arrayán</option>
+                  <option value="Cabaña Coihue (Familiar)">Cabaña Coihue</option>
+                  <option value="Cabaña Araucaria + Tinaja">Cabaña Araucaria + Tinaja</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit-wa">Enviar consulta a WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Cabañas Refugio del Villarrica</strong> · Camino al Volcán Km 4,5, Pucón, Chile.</p>
+      <p style="margin-top: 8px; font-size: 0.8rem;">Sitio web de demostración creado por <a href="https://ruajdigital.cl" target="_blank">Ruaj Digital</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="https://wa.me/56930539888?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20las%20caba%C3%B1as" target="_blank" class="wa-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.72A12.93 12.93 0 0016 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm7.56 18.37c-.32.9-1.85 1.72-2.56 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99s.99-2.83 1.35-3.22c.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.64-.19.23-.41.51-.58.68-.19.19-.39.4-.17.78.23.39 1.01 1.66 2.16 2.69 1.49 1.32 2.74 1.73 3.13 1.92.39.19.61.16.84-.1.23-.26.97-1.13 1.22-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/></svg>
+  </a>
+
+  <script>
+    // Cambia este número por el WhatsApp de Ruaj Digital si quieres que los clics de prueba te lleguen a ti
+    const TELEFONO_WHATSAPP = "56930539888";
+
+    document.getElementById("waForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const ingreso = document.getElementById("ingreso").value;
+      const salida = document.getElementById("salida").value;
+      const personas = document.getElementById("personas").value;
+      const cabana = document.getElementById("cabana").value;
+
+      const mensaje = `Hola, soy ${nombre}. Quisiera consultar disponibilidad para ${cabana} (${personas}), ingresando el ${ingreso} y saliendo el ${salida}.`;
+      const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+
+</body>
+</html>

@@ -113,20 +113,79 @@
     }
     .btn-nav:hover { background: var(--wood); }
 
-    /* Hero - Portada luminosa con tonos verdes naturales */
+    /* Hero - Portada con animación atmosférica de luz solar (0 MB extra) */
     .hero {
       position: relative;
       min-height: 86vh;
       display: flex;
       align-items: center;
       color: var(--white);
-      background: linear-gradient(105deg, rgba(17, 42, 28, 0.56) 0%, rgba(27, 59, 43, 0.28) 55%, rgba(27, 59, 43, 0.15) 100%),
-                  url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      overflow: hidden;
+      background-color: var(--forest-dark);
       padding: 80px 0;
     }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      animation: sunTimelapse 26s ease-in-out infinite alternate;
+      will-change: transform, filter;
+      z-index: 0;
+    }
+    .hero-sun-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 22%, rgba(255, 214, 140, 0.36) 0%, rgba(221, 161, 94, 0.14) 38%, transparent 70%);
+      mix-blend-mode: screen;
+      animation: goldenGlow 26s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(17, 42, 28, 0.58) 0%, rgba(27, 59, 43, 0.28) 55%, rgba(27, 59, 43, 0.14) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 3;
+    }
+
+    @keyframes sunTimelapse {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+        filter: brightness(1.04) contrast(1.02) saturate(1.02) sepia(0);
+      }
+      50% {
+        transform: scale(1.04) translate3d(-0.6%, -0.4%, 0);
+        filter: brightness(1.08) contrast(1.04) saturate(1.12) sepia(0.08);
+      }
+      100% {
+        transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+        filter: brightness(0.96) contrast(1.08) saturate(1.22) sepia(0.18);
+      }
+    }
+
+    @keyframes goldenGlow {
+      0% {
+        opacity: 0.15;
+        transform: translate3d(-4%, 2%, 0) scale(0.95);
+      }
+      55% {
+        opacity: 0.65;
+        transform: translate3d(0%, 0%, 0) scale(1.05);
+      }
+      100% {
+        opacity: 0.95;
+        transform: translate3d(3%, -2%, 0) scale(1.12);
+      }
+    }
+
     .hero-content {
       max-width: 660px;
-      text-shadow: 0 2px 18px rgba(10, 25, 16, 0.32);
+      text-shadow: 0 2px 18px rgba(10, 25, 16, 0.34);
     }
     .badge {
       display: inline-block;
@@ -740,8 +799,11 @@
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero con efecto de paso de luz solar -->
   <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-sun-glow"></div>
+    <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
         <span class="badge">Pucón · Región de La Araucanía</span>
@@ -879,7 +941,7 @@
     </div>
   </section>
 
-  <!-- Comodidades con las fotos subidas en la raíz del repo -->
+  <!-- Comodidades con las 6 fotos reales subidas en la raíz -->
   <section id="servicios" class="services-sec">
     <div class="container">
       <div class="sec-head">
@@ -891,7 +953,7 @@
       <div class="services-grid">
         <article class="srv-card">
           <div class="srv-photo">
-            <img src="tinaja.jpg" alt="Tinaja caliente al aire libre rodeada de naturaleza" style="object-position: center 85%;">
+            <img src="tinaja.jpg" alt="Tinaja caliente al aire libre rodeada de naturaleza" style="object-position: center 80%;">
           </div>
           <div class="srv-body">
             <h3>Tinajas de Ciprés</h3>
@@ -929,15 +991,15 @@
           </div>
         </article>
 
-      <article class="srv-card">
-      <div class="srv-photo">
-        <img src="ropa%20de%20cama.jpg" alt="Dormitorio con ropa de cama limpia y terminaciones textiles">
-      </div>
-      <div class="srv-body">
-        <h3>Ropa de Cama y Toallas</h3>
-        <p>Sábanas de algodón, plumones térmicos y juego completo de toallas en cada cabaña.</p>
-      </div>
-    </article>
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="ropa%20de%20cama.jpg" alt="Dormitorio con ropa de cama limpia y terminaciones textiles">
+          </div>
+          <div class="srv-body">
+            <h3>Ropa de Cama y Toallas</h3>
+            <p>Sábanas de algodón, plumones térmicos y juego completo de toallas en cada cabaña.</p>
+          </div>
+        </article>
 
         <article class="srv-card">
           <div class="srv-photo">

@@ -113,7 +113,7 @@
     }
     .btn-nav:hover { background: var(--wood); }
 
-    /* Hero - Portada más luminosa con tonos verdes naturales */
+    /* Hero - Portada luminosa con tonos verdes naturales */
     .hero {
       position: relative;
       min-height: 86vh;
@@ -368,40 +368,58 @@
     }
     .btn-card:hover { background: var(--whatsapp); }
 
-    /* Servicios */
+    /* Servicios / Comodidades con fotografía editorial */
     .services-sec { background: var(--cream); }
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 26px;
     }
-    .srv-box {
+    .srv-card {
       background: var(--white);
-      padding: 28px;
       border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 30px -18px rgba(27, 59, 43, 0.22);
+      border: 1px solid rgba(27, 59, 43, 0.06);
       display: flex;
-      gap: 16px;
-      align-items: flex-start;
+      flex-direction: column;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
-    .srv-icon {
-      font-size: 1.7rem;
-      background: var(--sand);
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+    .srv-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
     }
-    .srv-box h3 {
+    .srv-photo {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+    .srv-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .srv-card:hover .srv-photo img {
+      transform: scale(1.06);
+    }
+    .srv-body {
+      padding: 22px 24px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .srv-body h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
+      color: var(--forest-dark);
       margin-bottom: 6px;
     }
-    .srv-box p {
-      font-size: 0.88rem;
+    .srv-body p {
+      font-size: 0.9rem;
       color: var(--muted);
+      line-height: 1.6;
     }
 
     /* Galería General */
@@ -714,7 +732,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#cabanas">Cabañas</a></li>
-        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#servicios">Comodidades</a></li>
         <li><a href="#galeria">Galería</a></li>
         <li><a href="#ubicacion">Ubicación</a></li>
       </ul>
@@ -861,58 +879,75 @@
     </div>
   </section>
 
-  <!-- Servicios -->
+  <!-- Comodidades con fotografía real (sin íconos genéricos) -->
   <section id="servicios" class="services-sec">
     <div class="container">
       <div class="sec-head">
         <span class="sec-eyebrow">Comodidades</span>
         <h2>Todo listo para tu estadía</h2>
-        <p>Nos preocupamos de cada detalle para que solo vengas a disfrutar del sur de Chile.</p>
+        <p>Detalles pensados en el sur de Chile con terminaciones reales y cálidas.</p>
       </div>
 
       <div class="services-grid">
-        <div class="srv-box">
-          <div class="srv-icon">♨️</div>
-          <div>
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80" alt="Tinaja caliente al aire libre rodeada de naturaleza">
+          </div>
+          <div class="srv-body">
             <h3>Tinajas de Ciprés</h3>
-            <p>Agua caliente a 39°C lista para usar bajo las estrellas con vista al bosque.</p>
+            <p>Agua caliente al aire libre lista para usar bajo el entorno natural del bosque.</p>
           </div>
-        </div>
-        <div class="srv-box">
-          <div class="srv-icon">🔥</div>
-          <div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80" alt="Estufa encendida en el interior de una cabaña de madera">
+          </div>
+          <div class="srv-body">
             <h3>Calefacción y Leña</h3>
-            <p>Estufas a combustión lenta en todas las cabañas con carga de leña seca incluida.</p>
+            <p>Estufa encendida en el interior de una cabaña con carga de leña seca disponible.</p>
           </div>
-        </div>
-        <div class="srv-box">
-          <div class="srv-icon">📶</div>
-          <div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Trabajo remoto con notebook junto a ventana con vista al bosque">
+          </div>
+          <div class="srv-body">
             <h3>WiFi Alta Velocidad</h3>
-            <p>Conexión estable en todo el recinto, ideal si necesitas teletrabajar unos días.</p>
+            <p>Conexión estable en todo el recinto, ideal para teletrabajar rodeado de naturaleza.</p>
           </div>
-        </div>
-        <div class="srv-box">
-          <div class="srv-icon">🥩</div>
-          <div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Quincho y parrilla techada para asados">
+          </div>
+          <div class="srv-body">
             <h3>Quincho y Parrillas</h3>
-            <p>Cada cabaña cuenta con su propia parrilla y área exterior techada.</p>
+            <p>Espacio techado con parrilla para compartir asados y reuniones en familia.</p>
           </div>
-        </div>
-        <div class="srv-box">
-          <div class="srv-icon">🛏️</div>
-          <div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80" alt="Dormitorio con ropa de cama limpia y terminaciones textiles">
+          </div>
+          <div class="srv-body">
             <h3>Ropa de Cama y Toallas</h3>
-            <p>Entregamos sábanas de algodón, plumones térmicos y juego completo de toallas.</p>
+            <p>Sábanas de algodón, plumones térmicos y juego completo de toallas en cada cabaña.</p>
           </div>
-        </div>
-        <div class="srv-box">
-          <div class="srv-icon">🚗</div>
-          <div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-photo">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Camino y entorno natural de acceso en el sur de Chile">
+          </div>
+          <div class="srv-body">
             <h3>Acceso Pavimentado</h3>
-            <p>Llegada cómoda para todo tipo de vehículos a minutos de termas, lagos y centro.</p>
+            <p>Llegada cómoda y estacionamiento privado a minutos del centro, lagos y termas.</p>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1035,7 +1070,7 @@
 
   <script>
     // Cambia este número por el WhatsApp de Ruaj Digital si quieres recibir los clics de prueba
-    const TELEFONO_WHATSAPP = "56930539888";
+    const TELEFONO_WHATSAPP = "56900000000";
 
     // Galerías exclusivas por cada cabaña
     const CABIN_GALLERIES = {

@@ -113,7 +113,7 @@
     }
     .btn-nav:hover { background: var(--wood); }
 
-    /* Hero - Portada con animación atmosférica de luz solar (0 MB extra) */
+    /* Hero - Sistema de 3 Capas: Ciclo Solar Completo (60s) */
     .hero {
       position: relative;
       min-height: 86vh;
@@ -121,65 +121,121 @@
       align-items: center;
       color: var(--white);
       overflow: hidden;
-      background-color: var(--forest-dark);
+      background-color: #0b1612;
       padding: 80px 0;
     }
-    .hero-bg {
+
+    /* Capa 1: Fotografía fija con ajuste progresivo de exposición y temperatura */
+    .hero-layer-photo {
       position: absolute;
       inset: 0;
       background: url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
-      animation: sunTimelapse 26s ease-in-out infinite alternate;
-      will-change: transform, filter;
+      animation: dayCyclePhoto 60s ease-in-out infinite;
+      will-change: filter;
       z-index: 0;
     }
-    .hero-sun-glow {
+
+    /* Capa 2: Degradados de luz solar en desplazamiento + luces cálidas de cabaña de noche */
+    .hero-layer-sun {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 82% 22%, rgba(255, 214, 140, 0.36) 0%, rgba(221, 161, 94, 0.14) 38%, transparent 70%);
+      inset: -15%;
+      background:
+        radial-gradient(circle at 52% 58%, rgba(255, 183, 77, 0.42) 0%, rgba(255, 143, 0, 0.14) 22%, transparent 45%),
+        radial-gradient(ellipse at 20% 25%, rgba(255, 224, 163, 0.48) 0%, rgba(244, 162, 97, 0.18) 38%, transparent 68%);
       mix-blend-mode: screen;
-      animation: goldenGlow 26s ease-in-out infinite alternate;
+      animation: dayCycleSun 60s ease-in-out infinite;
+      will-change: transform, opacity;
       pointer-events: none;
       z-index: 1;
     }
-    .hero-overlay {
+
+    /* Capa 3: Atmósfera cromática (Amanecer -> Mediodía -> Atardecer -> Anochecer) */
+    .hero-layer-atmosphere {
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, rgba(17, 42, 28, 0.58) 0%, rgba(27, 59, 43, 0.28) 55%, rgba(27, 59, 43, 0.14) 100%);
+      animation: dayCycleAtmosphere 60s ease-in-out infinite;
+      will-change: background, opacity;
       pointer-events: none;
       z-index: 2;
     }
-    .hero .container {
-      position: relative;
+
+    /* Capa fija de protección de lectura para textos y botones */
+    .hero-readability-guard {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(12, 28, 20, 0.62) 0%, rgba(17, 38, 27, 0.34) 55%, rgba(17, 38, 27, 0.16) 100%);
+      pointer-events: none;
       z-index: 3;
     }
 
-    @keyframes sunTimelapse {
-      0% {
-        transform: scale(1) translate3d(0, 0, 0);
-        filter: brightness(1.04) contrast(1.02) saturate(1.02) sepia(0);
-      }
-      50% {
-        transform: scale(1.04) translate3d(-0.6%, -0.4%, 0);
-        filter: brightness(1.08) contrast(1.04) saturate(1.12) sepia(0.08);
-      }
-      100% {
-        transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
-        filter: brightness(0.96) contrast(1.08) saturate(1.22) sepia(0.18);
+    /* Contenedor de texto completamente independiente de las animaciones */
+    .hero .container {
+      position: relative;
+      z-index: 4;
+    }
+
+    /* Pausa automática controlada por IntersectionObserver cuando no está visible */
+    .hero.is-paused .hero-layer-photo,
+    .hero.is-paused .hero-layer-sun,
+    .hero.is-paused .hero-layer-atmosphere {
+      animation-play-state: paused;
+    }
+
+    /* Respeta preferencias de accesibilidad del sistema operativo */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-layer-photo,
+      .hero-layer-sun,
+      .hero-layer-atmosphere {
+        animation: none;
       }
     }
 
-    @keyframes goldenGlow {
-      0% {
-        opacity: 0.15;
-        transform: translate3d(-4%, 2%, 0) scale(0.95);
+    @keyframes dayCyclePhoto {
+      0%, 100% { /* Amanecer */
+        filter: brightness(0.95) contrast(1.04) saturate(1.12) sepia(0.14);
       }
-      55% {
-        opacity: 0.65;
-        transform: translate3d(0%, 0%, 0) scale(1.05);
+      28% { /* Mediodía claro */
+        filter: brightness(1.08) contrast(1.02) saturate(1.04) sepia(0);
       }
-      100% {
-        opacity: 0.95;
-        transform: translate3d(3%, -2%, 0) scale(1.12);
+      58% { /* Atardecer dorado */
+        filter: brightness(0.94) contrast(1.08) saturate(1.24) sepia(0.22);
+      }
+      82% { /* Anochecer azulado */
+        filter: brightness(0.46) contrast(1.18) saturate(0.85) hue-rotate(190deg);
+      }
+    }
+
+    @keyframes dayCycleSun {
+      0%, 100% { /* Amanecer */
+        opacity: 0.78;
+        transform: translate3d(-8%, 4%, 0) scale(1);
+      }
+      28% { /* Mediodía */
+        opacity: 0.32;
+        transform: translate3d(0%, -6%, 0) scale(1.05);
+      }
+      58% { /* Atardecer */
+        opacity: 0.88;
+        transform: translate3d(9%, 3%, 0) scale(1.04);
+      }
+      82% { /* Anochecer: luz cálida en cabaña */
+        opacity: 0.72;
+        transform: translate3d(0%, 2%, 0) scale(0.98);
+      }
+    }
+
+    @keyframes dayCycleAtmosphere {
+      0%, 100% { /* Amanecer */
+        background: linear-gradient(125deg, rgba(255, 183, 107, 0.26) 0%, rgba(232, 134, 92, 0.14) 55%, rgba(27, 59, 43, 0.22) 100%);
+      }
+      28% { /* Mediodía */
+        background: linear-gradient(125deg, rgba(255, 255, 255, 0.04) 0%, rgba(214, 240, 226, 0.08) 60%, rgba(27, 59, 43, 0.12) 100%);
+      }
+      58% { /* Atardecer */
+        background: linear-gradient(115deg, rgba(235, 118, 52, 0.34) 0%, rgba(186, 74, 48, 0.24) 55%, rgba(28, 22, 46, 0.32) 100%);
+      }
+      82% { /* Anochecer */
+        background: linear-gradient(180deg, rgba(10, 22, 48, 0.62) 0%, rgba(16, 36, 68, 0.48) 60%, rgba(11, 24, 38, 0.56) 100%);
       }
     }
 
@@ -799,18 +855,20 @@
     </div>
   </header>
 
-  <!-- Hero con efecto de paso de luz solar -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-sun-glow"></div>
-    <div class="hero-overlay"></div>
+  <!-- Hero con Timelapse Atmosférico de 3 Capas -->
+  <section class="hero" id="heroSection">
+    <div class="hero-layer-photo" aria-hidden="true"></div>
+    <div class="hero-layer-sun" aria-hidden="true"></div>
+    <div class="hero-layer-atmosphere" aria-hidden="true"></div>
+    <div class="hero-readability-guard" aria-hidden="true"></div>
+
     <div class="container">
       <div class="hero-content">
         <span class="badge">Pucón · Región de La Araucanía</span>
         <h1>Descansa frente al bosque nativo y el Volcán Villarrica</h1>
         <p>Cabañas completamente equipadas a 7 minutos del centro de Pucón. Tinajas calientes privadas, quincho techado y atención directa de sus dueños, sin comisiones de plataformas.</p>
         <div class="hero-btns">
-          <a href="https://wa.me/56900000000?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20Caba%C3%B1as%20Refugio%20del%20Villarrica" target="_blank" class="btn-wa">
+          <a href="https://wa.me/56930539888?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20Caba%C3%B1as%20Refugio%20del%20Villarrica" target="_blank" class="btn-wa">
             Consultar por WhatsApp
           </a>
           <a href="#cabanas" class="btn-outline">Ver cabañas y tarifas</a>
@@ -841,7 +899,7 @@
     </div>
   </div>
 
-  <!-- Cabañas (Al hacer clic en la foto o título se abre su galería exclusiva) -->
+  <!-- Cabañas -->
   <section id="cabanas">
     <div class="container">
       <div class="sec-head">
@@ -875,7 +933,7 @@
                 <small>Temporada Alta desde</small>
                 <strong>$65.000 / noche</strong>
               </div>
-              <a href="https://wa.me/56900000000?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Array%C3%A1n%20(2-3%20personas)" target="_blank" class="btn-card">Consultar</a>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Array%C3%A1n%20(2-3%20personas)" target="_blank" class="btn-card">Consultar</a>
             </div>
           </div>
         </article>
@@ -904,7 +962,7 @@
                 <small>Temporada Alta desde</small>
                 <strong>$90.000 / noche</strong>
               </div>
-              <a href="https://wa.me/56900000000?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Coihue%20(4-5%20personas)" target="_blank" class="btn-card">Consultar</a>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Coihue%20(4-5%20personas)" target="_blank" class="btn-card">Consultar</a>
             </div>
           </div>
         </article>
@@ -933,7 +991,7 @@
                 <small>Temporada Alta desde</small>
                 <strong>$135.000 / noche</strong>
               </div>
-              <a href="https://wa.me/56900000000?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Araucaria%20+%20Tinaja%20(hasta%208%20personas)" target="_blank" class="btn-card">Consultar</a>
+              <a href="https://wa.me/56930539888?text=Hola%2C%20me%20interesa%20la%20Caba%C3%B1a%20Araucaria%20+%20Tinaja%20(hasta%208%20personas)" target="_blank" class="btn-card">Consultar</a>
             </div>
           </div>
         </article>
@@ -941,7 +999,7 @@
     </div>
   </section>
 
-  <!-- Comodidades con las 6 fotos reales subidas en la raíz -->
+  <!-- Comodidades con las 6 fotos reales en la carpeta -->
   <section id="servicios" class="services-sec">
     <div class="container">
       <div class="sec-head">
@@ -1014,7 +1072,7 @@
     </div>
   </section>
 
-  <!-- Galería General (También interactiva al clic) -->
+  <!-- Galería General -->
   <section id="galeria">
     <div class="container">
       <div class="sec-head">
@@ -1108,7 +1166,7 @@
   </footer>
 
   <!-- Botón Flotante WhatsApp -->
-  <a href="https://wa.me/56900000000?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20las%20caba%C3%B1as" target="_blank" class="wa-float" aria-label="Contactar por WhatsApp">
+  <a href="https://wa.me/56930539888?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20las%20caba%C3%B1as" target="_blank" class="wa-float" aria-label="Contactar por WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.72A12.93 12.93 0 0016 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm7.56 18.37c-.32.9-1.85 1.72-2.56 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99s.99-2.83 1.35-3.22c.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.64-.19.23-.41.51-.58.68-.19.19-.39.4-.17.78.23.39 1.01 1.66 2.16 2.69 1.49 1.32 2.74 1.73 3.13 1.92.39.19.61.16.84-.1.23-.26.97-1.13 1.22-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/></svg>
   </a>
 
@@ -1131,10 +1189,8 @@
   </div>
 
   <script>
-    // Cambia este número por el WhatsApp de Ruaj Digital si quieres recibir los clics de prueba
     const TELEFONO_WHATSAPP = "56930539888";
 
-    // Galerías exclusivas por cada cabaña
     const CABIN_GALLERIES = {
       arrayan: {
         title: "Cabaña Arrayán (2 a 3 Personas)",
@@ -1165,7 +1221,6 @@
       }
     };
 
-    // Fotos de la galería general
     const GENERAL_PHOTOS = [
       { src: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1300&q=85", caption: "Vista exterior rodeada de árboles nativos en Pucón" },
       { src: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1300&q=85", caption: "Interior acogedor con luz natural" },
@@ -1224,7 +1279,6 @@
       if (e.target.id === "lightbox") closeLightbox();
     }
 
-    // Teclas Escape y flechas izquierda/derecha para navegar en la galería
     document.addEventListener("keydown", function(e) {
       const lb = document.getElementById("lightbox");
       if (!lb.classList.contains("open")) return;
@@ -1233,7 +1287,6 @@
       if (e.key === "ArrowLeft") changeSlide(-1);
     });
 
-    // Envío de consulta a WhatsApp
     document.getElementById("waForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const nombre = document.getElementById("nombre").value.trim();
@@ -1246,6 +1299,20 @@
       const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
       window.open(url, "_blank");
     });
+
+    // Optimización de rendimiento: pausa el timelapse cuando el Hero no está visible
+    const heroSection = document.getElementById("heroSection");
+    if (heroSection && "IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            heroSection.classList.toggle("is-paused", !entry.isIntersecting);
+          });
+        },
+        { threshold: 0.05 }
+      );
+      heroObserver.observe(heroSection);
+    }
   </script>
 
 </body>
